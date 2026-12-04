@@ -8,9 +8,46 @@ const API_KEY = import.meta.env.GYMFIT_API_KEY
 
 const exercises = ref([]);
 
+// Fetch excersise data from GymFit API
+const searchQuery = ref('');
+const selectMuscle = ref('');
+const selectEquipment = ref('');
+const selectedCategory = ref('');
+const selectedDifficulty = ref('');
+
+// API filter options
+const muscleGroups = ref([]);
+const equipmentOptions = ref([]);
+const categories = ref([]);
+
+// API filter options
+const muscleGroups = ref([]);
+const equipmentOptions = ref([]);
+const categories = ref([]);
+
+// search status
+const isLoading = ref(false);
+const errorMessage = ref('');
+const hasSearched = (false);
+
+let searchTimer;
+let suggestionRequest = 0;
+
+// create reusabel API function 
+async function fetchAPI(endpoint) {
+  const response = await fetch(`/api/v2/${endpoint}`)
+  
+  if (!response.ok) {
+    throw new Error('API error: ${response.status}')
+  }
+  const data = await response.json
+
+  return data;
+}
+
 
 // Fetch exercise data from GymFit API
-async function fetchExercises(){
+/* async function fetchExercises(){
     try{
     const response = await fetch(`/api/v2/exercises/squat-barbell`)
     
@@ -23,7 +60,7 @@ async function fetchExercises(){
 
     
   } catch(error) {
-    /* console.error(error) */
+    console.error(error)
     throw error
 
   } finally {
@@ -34,6 +71,7 @@ async function fetchExercises(){
 onMounted(()=>{
   fetchExercises()
 })
+*/
 
 </script>
 
